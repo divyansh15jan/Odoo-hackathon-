@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>AssetFlow — Enterprise Asset & Resource Management</title>
+<link rel="stylesheet" href="/css/style.css" />
+</head>
+<body>
+
+  <!-- ===== Login / Signup (shown when logged out) ===== -->
+  <div id="auth-screen" class="auth-wrap">
+    <div class="auth-card">
+      <div class="brand"><span class="brand-mark">AF</span> AssetFlow</div>
+      <p class="muted">Enterprise Asset & Resource Management</p>
+
+      <div class="tabs">
+        <button class="tab-btn active" data-tab="login">Login</button>
+        <button class="tab-btn" data-tab="signup">Sign Up</button>
+      </div>
+
+      <form id="login-form" class="auth-form">
+        <input type="email" id="login-email" placeholder="Email" required />
+        <input type="password" id="login-password" placeholder="Password" required />
+        <button type="submit" class="btn primary full">Log In</button>
+        <a href="#" id="forgot-link" class="muted small">Forgot password?</a>
+        <p id="login-error" class="error"></p>
+      </form>
+
+      <form id="signup-form" class="auth-form hidden">
+        <input type="text" id="signup-name" placeholder="Full Name" required />
+        <input type="email" id="signup-email" placeholder="Email" required />
+        <input type="password" id="signup-password" placeholder="Password" required />
+        <button type="submit" class="btn primary full">Create Employee Account</button>
+        <p class="muted small">New accounts are created as Employees. Roles like Department Head / Asset Manager are assigned by an Admin.</p>
+        <p id="signup-error" class="error"></p>
+      </form>
+
+      <p class="muted small" style="margin-top:16px;">Demo admin: admin@assetflow.com / admin123</p>
+    </div>
+  </div>
+
+  <!-- ===== Main App (shown when logged in) ===== -->
+  <div id="app" class="app hidden">
+    <aside class="sidebar">
+      <div class="brand"><span class="brand-mark">AF</span> AssetFlow</div>
+      <nav id="nav">
+        <button class="nav-btn active" data-view="dashboard">Dashboard</button>
+        <button class="nav-btn" data-view="orgsetup" data-admin-only="1">Organization Setup</button>
+        <button class="nav-btn" data-view="assets">Assets</button>
+        <button class="nav-btn" data-view="allocation">Allocation & Transfer</button>
+        <button class="nav-btn" data-view="booking">Resource Booking</button>
+        <button class="nav-btn" data-view="maintenance">Maintenance</button>
+        <button class="nav-btn" data-view="audit">Audit Cycles</button>
+        <button class="nav-btn" data-view="reports">Reports & Analytics</button>
+        <button class="nav-btn" data-view="notifications">Notifications & Logs</button>
+      </nav>
+      <div class="sidebar-footer">
+        <div id="user-badge"></div>
+        <button id="logout-btn" class="btn ghost full">Log Out</button>
+      </div>
+    </aside>
+
+    <main class="content">
+      <div id="view-root"><!-- dynamic view content injected here --></div>
+    </main>
+  </div>
+
+  <div id="toast" class="toast hidden"></div>
+
+  <script src="/js/api.js"></script>
+  <script src="/js/auth.js"></script>
+  <script src="/js/dashboard.js"></script>
+  <script src="/js/orgsetup.js"></script>
+  <script src="/js/assets.js"></script>
+  <script src="/js/allocation.js"></script>
+  <script src="/js/booking.js"></script>
+  <script src="/js/maintenance.js"></script>
+  <script src="/js/audit.js"></script>
+  <script src="/js/notifications.js"></script>
+  <script src="/js/main.js"></script>
+</body>
+</html>
